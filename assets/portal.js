@@ -2,7 +2,6 @@
   "use strict";
 
   const REFRESH_MS = 10 * 60 * 1000;
-  const TAB_KEY = "pulse-portal-tab";
   const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
   const $ = (id) => document.getElementById(id);
 
@@ -28,7 +27,6 @@
     if (el) el.textContent = value;
   }
 
-  /* ---- Teema (jaettu tk-theme-avain) ---- */
   function currentTheme() {
     const t = document.documentElement.dataset.theme;
     return t === "light" || t === "dark" ? t : mqDark.matches ? "dark" : "light";
@@ -72,56 +70,6 @@
     });
   }
 
-  /* ---- Välilehdet & näppäinnavigaatio ---- */
-  function initTabs() {
-    const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
-    const cards = Array.from(document.querySelectorAll(".app-card"));
-    const tabBar = document.querySelector(".tabs");
-
-    if (tabBar && typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(() => {
-        document.documentElement.style.setProperty("--tabs-h", `${tabBar.offsetHeight}px`);
-      });
-      ro.observe(tabBar);
-    }
-
-    function activate(name, focus) {
-      const valid = tabs.some((t) => t.dataset.tab === name) ? name : "kaikki";
-      tabs.forEach((t) => {
-        const on = t.dataset.tab === valid;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      cards.forEach((c) => {
-        c.hidden = valid !== "kaikki" && c.dataset.group !== valid;
-      });
-      try {
-        localStorage.setItem(TAB_KEY, valid);
-      } catch (e) {}
-    }
-
-    tabs.forEach((t, idx) => {
-      t.addEventListener("click", () => activate(t.dataset.tab, false));
-      t.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          activate(tabs[(idx + 1) % tabs.length].dataset.tab, true);
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          activate(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.tab, true);
-        }
-      });
-    });
-
-    let saved = "kaikki";
-    try {
-      saved = localStorage.getItem(TAB_KEY) || "kaikki";
-    } catch (e) {}
-    activate(saved, false);
-  }
-
-  /* ---- Elävien tilannekuvien haku samasta originista ---- */
   async function fetchJson(url) {
     const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -143,27 +91,29 @@
     // LegalPulse
     const lpReg = val(0);
     const lpRuns = val(1);
+    const lpParts = [];
     if (lpReg) {
       const regRows = Array.isArray(lpReg.register) ? lpReg.register : [];
       const active = regRows.filter((r) => String(r.voimassaolo || "").toLowerCase() !== "kumottu").length;
       const logRows = Array.isArray(lpReg.changelog) ? lpReg.changelog : [];
-      setText("lp-reg", String(active));
-      setText("lp-log", String(logRows.length));
+      lpParts.push(`${active} säädöstä`, `${logRows.length} muutosta`);
     }
     const lpIso = (lpRuns && lpRuns.runs && lpRuns.runs[0] && lpRuns.runs[0].run) || (lpReg && lpReg.generatedAt);
     const lpTime = fmtDateTime(lpIso);
     if (lpTime) {
-      setText("lp-upd", fmtShort(lpTime.date));
+      lpParts.push(fmtShort(lpTime.date));
       latestTimestamps.push(lpTime.date);
     }
+    if (lpParts.length) setText("meta-legalpulse", lpParts.join(" · "));
 
-    // SafetyPulse (status.json sisältää vuodet, onnettomuusmäärän ja aikaleimat)
+    // SafetyPulse
     const spStatus = val(2);
+    const spParts = [];
     if (spStatus && Array.isArray(spStatus.years) && spStatus.years.length >= 2) {
-      setText("sp-years", `${spStatus.years[0]}–${spStatus.years[spStatus.years.length - 1]}`);
+      spParts.push(`ERA CSI ${spStatus.years[0]}–${spStatus.years[spStatus.years.length - 1]}`);
     }
     if (spStatus && typeof spStatus.incidentCount === "number") {
-      setText("sp-inc", String(spStatus.incidentCount));
+      spParts.push(`${spStatus.incidentCount} onnettomuutta`);
     }
     const spCandidates = [
       spStatus && spStatus.incidentsUpdatedAt,
@@ -174,29 +124,31 @@
       .filter(Boolean)
       .sort((a, b) => b.date.getTime() - a.date.getTime());
     if (spCandidates.length > 0) {
-      setText("sp-upd", fmtShort(spCandidates[0].date));
+      spParts.push(fmtShort(spCandidates[0].date));
       latestTimestamps.push(spCandidates[0].date);
     }
+    if (spParts.length) setText("meta-safetypulse", spParts.join(" · "));
 
     // SecPulse
     const secData = val(3);
     const secRuns = val(4);
+    const secParts = [];
     if (secData) {
       const evs = Array.isArray(secData.events) ? secData.events : [];
       const wks = Array.isArray(secData.weeks) ? secData.weeks : [];
-      setText("sec-ev", String(evs.length));
-      setText("sec-wk", String(wks.length));
+      secParts.push(`${evs.length} tapahtumaa`, `${wks.length} viikkoa`);
     }
     const secIso =
       (secRuns && secRuns.runs && secRuns.runs[0] && secRuns.runs[0].run) ||
       (secData && secData.meta && secData.meta.status && secData.meta.status.lastUpdated);
     const secTime = fmtDateTime(secIso);
     if (secTime) {
-      setText("sec-upd", fmtShort(secTime.date));
+      secParts.push(fmtShort(secTime.date));
       latestTimestamps.push(secTime.date);
     }
+    if (secParts.length) setText("meta-secpulse", secParts.join(" · "));
 
-    // Päivitä yläkulman yksi päivitystieto
+    // Yläkulman yksi päivitystieto
     const dot = $("dot");
     const chip = $("status");
     if (latestTimestamps.length > 0) {
@@ -204,20 +156,18 @@
       const newest = fmtDateTime(latestTimestamps[0].toISOString());
       if (newest) {
         setText("statusText", `Päivitetty ${newest.short}`);
-        if (chip) chip.title = `Viimeisin julkinen päivitys: ${newest.day} (${latestTimestamps.length}/3 palvelua haettu)`;
+        if (chip) chip.title = `Viimeisin julkinen päivitys: ${newest.day}`;
       }
       if (dot) {
         dot.classList.remove("warn");
         dot.classList.add("live");
       }
     } else {
-      setText("statusText", "Julkiset seurantapalvelut");
-      if (chip) chip.title = "Tilastot latautuvat julkisesta GitHub Pages -sivustosta.";
+      setText("statusText", "Valitse palvelu");
     }
   }
 
   initTheme();
-  initTabs();
   loadLiveSummaries();
   setInterval(loadLiveSummaries, REFRESH_MS);
 })();

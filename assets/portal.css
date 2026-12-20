@@ -1,118 +1,84 @@
-/* Pulse-etusivuportaalin tyylit (täydentää assets/pulse-shell.css -tiedostoa). */
-.intro h2 {
-  margin-top: 4px;
-  font-size: 18px;
+/* Pulse-valintasivun tiiviit tyylit (täydentää assets/pulse-shell.css -tiedostoa). */
+.portal-wrap {
+  max-width: 780px;
+  padding-top: 12px;
+  gap: 24px;
 }
 
-.portal-grid {
+.portal-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-@media (max-width: 960px) {
-  .portal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .portal-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .app-card {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: border-color 0.15s, transform 0.15s;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  padding: 18px 22px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
 
 .app-card:hover {
-  border-color: var(--line);
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
-.card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+.app-card:hover .card-arrow {
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
-.card-head h2 {
-  font-size: 20px;
-  margin-top: 2px;
+.card-main {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
 }
 
-.card-badge {
-  font-size: 11px;
-  color: var(--muted);
-  background: var(--soft);
-  border: 1px solid var(--edge);
-  border-radius: 999px;
-  padding: 2px 9px;
-  white-space: nowrap;
+.card-main h2 {
+  font-size: 19px;
 }
 
 .card-desc {
   margin: 0;
   color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-  flex: 1 1 auto;
-}
-
-.card-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--edge);
-  border-bottom: 1px solid var(--edge);
-}
-
-.card-stats dt {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-
-.card-stats dd {
-  margin: 0;
   font-size: 14px;
-  font-weight: 650;
-  color: var(--ink);
 }
 
-.card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+.card-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
-.card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
+.card-arrow {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  flex: none;
+  transition: color 0.15s, transform 0.15s;
 }
 
-.card-cta:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 560px) {
+  .portal-wrap {
+    padding-top: 4px;
+    gap: 18px;
+  }
+  .app-card {
+    padding: 15px 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-card {
+  .app-card,
+  .card-arrow {
     transition: none;
   }
-  .app-card:hover {
+  .app-card:hover,
+  .app-card:hover .card-arrow {
     transform: none;
   }
 }
