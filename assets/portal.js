@@ -22,9 +22,28 @@
     };
   }
 
+  function newestOf(candidates) {
+    const parsed = candidates.map(fmtDateTime).filter(Boolean);
+    parsed.sort((a, b) => b.date.getTime() - a.date.getTime());
+    return parsed[0] || null;
+  }
+
   function setText(id, value) {
     const el = $(id);
     if (el) el.textContent = value;
+  }
+
+  function setCardUpdated(appId, stamp) {
+    const dot = $(`dot-${appId}`);
+    if (stamp) {
+      setText(`upd-${appId}`, `Päivitetty ${stamp.short}`);
+      if (dot) {
+        dot.classList.remove("warn");
+        dot.classList.add("live");
+      }
+    } else {
+      setText(`upd-${appId}`, "—");
+    }
   }
 
   function currentTheme() {
@@ -88,25 +107,29 @@
 
     const val = (i) => (results[i].status === "fulfilled" ? results[i].value : null);
 
-    // LegalPulse
+    // LegalPulse: sama laskenta kuin legalpulse-sivun ylälaidassa
+    // max(register.generatedAt, runs.generatedAt, runs[0].run)
     const lpReg = val(0);
     const lpRuns = val(1);
-    const lpParts = [];
     if (lpReg) {
       const regRows = Array.isArray(lpReg.register) ? lpReg.register : [];
-      const active = regRows.filter((r) => String(r.voimassaolo || "").toLowerCase() !== "kumottu").length;
+      const active = regRows.filter((r) => {
+        const st = String(r.voimassaolo || "").trim().toLowerCase();
+        return st !== "kumottu" && st !== "päättynyt";
+      }).length;
       const logRows = Array.isArray(lpReg.changelog) ? lpReg.changelog : [];
-      lpParts.push(`${active} säädöstä`, `${logRows.length} muutosta`);
+      setText("meta-legalpulse", `${active} säädöstä · ${logRows.length} muutosta`);
     }
-    const lpIso = (lpRuns && lpRuns.runs && lpRuns.runs[0] && lpRuns.runs[0].run) || (lpReg && lpReg.generatedAt);
-    const lpTime = fmtDateTime(lpIso);
-    if (lpTime) {
-      lpParts.push(fmtShort(lpTime.date));
-      latestTimestamps.push(lpTime.date);
-    }
-    if (lpParts.length) setText("meta-legalpulse", lpParts.join(" · "));
+    const lpTime = newestOf([
+      lpReg && lpReg.generatedAt,
+      lpRuns && lpRuns.generatedAt,
+      lpRuns && lpRuns.runs && lpRuns.runs[0] && lpRuns.runs[0].run,
+    ]);
+    setCardUpdated("legalpulse", lpTime);
+    if (lpTime) latestTimestamps.push(lpTime);
 
-    // SafetyPulse
+    // SafetyPulse: sama laskenta kuin safetypulse-sivun ylälaidassa
+    // max(updatedAt, incidentsUpdatedAt, checkedAt)
     const spStatus = val(2);
     const spParts = [];
     if (spStatus && Array.isArray(spStatus.years) && spStatus.years.length >= 2) {
@@ -115,49 +138,37 @@
     if (spStatus && typeof spStatus.incidentCount === "number") {
       spParts.push(`${spStatus.incidentCount} onnettomuutta`);
     }
-    const spCandidates = [
+    if (spParts.length) setText("meta-safetypulse", spParts.join(" · "));
+    const spTime = newestOf([
+      spStatus && spStatus.updatedAt,
       spStatus && spStatus.incidentsUpdatedAt,
       spStatus && spStatus.checkedAt,
-      spStatus && spStatus.updatedAt,
-    ]
-      .map(fmtDateTime)
-      .filter(Boolean)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
-    if (spCandidates.length > 0) {
-      spParts.push(fmtShort(spCandidates[0].date));
-      latestTimestamps.push(spCandidates[0].date);
-    }
-    if (spParts.length) setText("meta-safetypulse", spParts.join(" · "));
+    ]);
+    setCardUpdated("safetypulse", spTime);
+    if (spTime) latestTimestamps.push(spTime);
 
-    // SecPulse
+    // SecPulse: sama laskenta kuin secpulse-sivun ylälaidassa
+    // data.meta.status.lastUpdated (varalla runs[0].run)
     const secData = val(3);
     const secRuns = val(4);
-    const secParts = [];
     if (secData) {
       const evs = Array.isArray(secData.events) ? secData.events : [];
       const wks = Array.isArray(secData.weeks) ? secData.weeks : [];
-      secParts.push(`${evs.length} tapahtumaa`, `${wks.length} viikkoa`);
+      setText("meta-secpulse", `${evs.length} tapahtumaa · ${wks.length} viikkokatsausta`);
     }
-    const secIso =
-      (secRuns && secRuns.runs && secRuns.runs[0] && secRuns.runs[0].run) ||
-      (secData && secData.meta && secData.meta.status && secData.meta.status.lastUpdated);
-    const secTime = fmtDateTime(secIso);
-    if (secTime) {
-      secParts.push(fmtShort(secTime.date));
-      latestTimestamps.push(secTime.date);
-    }
-    if (secParts.length) setText("meta-secpulse", secParts.join(" · "));
+    const secPrimary = fmtDateTime(secData && secData.meta && secData.meta.status && secData.meta.status.lastUpdated);
+    const secTime = secPrimary || fmtDateTime(secRuns && secRuns.runs && secRuns.runs[0] && secRuns.runs[0].run);
+    setCardUpdated("secpulse", secTime);
+    if (secTime) latestTimestamps.push(secTime);
 
-    // Yläkulman yksi päivitystieto
+    // Yläkulman yksi päivitystieto (tuorein kolmesta palvelusta)
     const dot = $("dot");
     const chip = $("status");
     if (latestTimestamps.length > 0) {
-      latestTimestamps.sort((a, b) => b.getTime() - a.getTime());
-      const newest = fmtDateTime(latestTimestamps[0].toISOString());
-      if (newest) {
-        setText("statusText", `Päivitetty ${newest.short}`);
-        if (chip) chip.title = `Viimeisin julkinen päivitys: ${newest.day}`;
-      }
+      latestTimestamps.sort((a, b) => b.date.getTime() - a.date.getTime());
+      const newest = latestTimestamps[0];
+      setText("statusText", `Päivitetty ${newest.short}`);
+      if (chip) chip.title = `Viimeisin päivitys: ${newest.day}`;
       if (dot) {
         dot.classList.remove("warn");
         dot.classList.add("live");
