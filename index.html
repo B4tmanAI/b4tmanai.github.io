@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Pulse · Seurantapalvelut</title>
+<meta name="theme-color" content="#1d5a7e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Pulse-seurantapalvelut: rautatieliikenteen sääntely (LegalPulse), rautatieturvallisuus (SafetyPulse) ja Euroopan turvallisuustilannekuva (SecPulse).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulse · Seurantapalvelut">
+<meta property="og:description" content="Rautatieliikenteen sääntely, ERA CSI -rautatieturvallisuus ja Euroopan turvallisuustilannekuva yhdessä paikassa.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="assets/pulse-theme.js"></script>
+<link rel="stylesheet" href="assets/pulse-shell.css">
+<link rel="stylesheet" href="assets/portal.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="pulse-bar">
+    <a class="pulse-brand" href="./"><span class="pulse-brand-dot" aria-hidden="true"></span><span>Pulse</span></a>
+    <nav class="pulse-nav" aria-label="Pulse-sovellukset"><a class="pulse-link" href="./" aria-current="page">Etusivu</a><a class="pulse-link" href="/legalpulse-data/">LegalPulse</a><a class="pulse-link" href="/safetypulse-data/">SafetyPulse</a><a class="pulse-link" href="/secpulse-data/">SecPulse</a></nav>
+  </div>
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">Julkiset seurantapalvelut · tilannekuva</div>
+      <h1>Pulse</h1>
+    </div>
+    <div class="status">
+      <span class="stat-chip" id="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">Ladataan tietoja…</span></span>
+      <button class="icon-btn" id="themeBtn" type="button"></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Näkymät">
+    <button class="tab" role="tab" id="tabbtn-kaikki" data-tab="kaikki" aria-controls="tab-kaikki" type="button">Kaikki palvelut<span class="n">3</span></button>
+    <button class="tab" role="tab" id="tabbtn-rautatiet" data-tab="rautatiet" aria-controls="tab-rautatiet" type="button">Rautatiet<span class="n">2</span></button>
+    <button class="tab" role="tab" id="tabbtn-turvallisuus" data-tab="turvallisuus" aria-controls="tab-turvallisuus" type="button">Turvallisuus<span class="n">1</span></button>
+  </nav>
+
+  <main class="tabpanel" id="tab-kaikki" role="tabpanel" aria-labelledby="tabbtn-kaikki">
+    <section class="panel intro">
+      <div class="eyebrow">Yhteenveto</div>
+      <h2>Kolme itsenäistä seurantaa yhden käyttöliittymän alla</h2>
+      <p class="muted u-mt6 u-m0">Jokainen Pulse-palvelu kerää ja tarkistaa tietonsa julkisista viranomais- ja uutislähteistä. Teema-asetus säilyy automaattisesti siirtyessäsi palvelusta toiseen.</p>
+    </section>
+
+    <section class="portal-grid" id="cardGrid" aria-label="Pulse-palvelut">
+      <article class="panel app-card" data-group="rautatiet" id="card-legalpulse">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">Rautatiet · sääntely</div>
+            <h2>LegalPulse</h2>
+          </div>
+          <span class="card-badge mono" id="badge-legalpulse">Viikoittainen</span>
+        </div>
+        <p class="card-desc">Rautatieliikenteen sääntelyrekisteri ja muutoshistoria (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA).</p>
+        <dl class="card-stats" id="stats-legalpulse">
+          <div><dt>Säädöksiä</dt><dd class="mono" id="lp-reg">—</dd></div>
+          <div><dt>Muutosmerkintöjä</dt><dd class="mono" id="lp-log">—</dd></div>
+          <div><dt>Päivitetty</dt><dd class="mono" id="lp-upd">—</dd></div>
+        </dl>
+        <div class="card-foot">
+          <a class="card-cta" href="/legalpulse-data/">Avaa Sääntelyrekisteri →</a>
+        </div>
+      </article>
+
+      <article class="panel app-card" data-group="rautatiet" id="card-safetypulse">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">Rautatiet · turvallisuus</div>
+            <h2>SafetyPulse</h2>
+          </div>
+          <span class="card-badge mono" id="badge-safetypulse">ERA CSI &amp; NIB</span>
+        </div>
+        <p class="card-desc">Euroopan unionin rautatieviraston (ERA) Common Safety Indicators -tilastot, maavertailut ja merkittävät rautatieonnettomuudet.</p>
+        <dl class="card-stats" id="stats-safetypulse">
+          <div><dt>Tilastovuodet</dt><dd class="mono" id="sp-years">—</dd></div>
+          <div><dt>Onnettomuuksia</dt><dd class="mono" id="sp-inc">—</dd></div>
+          <div><dt>Päivitetty</dt><dd class="mono" id="sp-upd">—</dd></div>
+        </dl>
+        <div class="card-foot">
+          <a class="card-cta" href="/safetypulse-data/">Avaa Rautatieturvallisuus →</a>
+        </div>
+      </article>
+
+      <article class="panel app-card" data-group="turvallisuus" id="card-secpulse">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">Eurooppa · OSINT</div>
+            <h2>SecPulse</h2>
+          </div>
+          <span class="card-badge mono" id="badge-secpulse">Päivittäinen</span>
+        </div>
+        <p class="card-desc">Euroopan turvallisuustilannekuva: vakoilu, sabotaasi, painostus, maahantulo, informaatiovaikuttaminen ja kyber.</p>
+        <dl class="card-stats" id="stats-secpulse">
+          <div><dt>Tapahtumia</dt><dd class="mono" id="sec-ev">—</dd></div>
+          <div><dt>Viikkoja</dt><dd class="mono" id="sec-wk">—</dd></div>
+          <div><dt>Päivitetty</dt><dd class="mono" id="sec-upd">—</dd></div>
+        </dl>
+        <div class="card-foot">
+          <a class="card-cta" href="/secpulse-data/">Avaa Euroopan tilannekuva →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer id="foot">
+    Pulse · Epävirallisia koosteita julkisista viranomais- ja uutislähteistä. Tarkista sitovat tiedot aina alkuperäisestä lähteestä.
+  </footer>
+</div>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>

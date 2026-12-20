@@ -1,0 +1,425 @@
+/* Pulse UI — yhteinen väripaletti, perusasettelu, sovellusvaihtaja ja apuluokat (tiukka CSP). */
+:root {
+  --bg: #eef1f3;
+  --panel: #fbfcfc;
+  --ink: #152029;
+  --muted: #5b6a75;
+  --line: #d3dade;
+  --edge: #dfe4e7;
+  --soft: #e6eaed;
+  --accent: #1d5a7e;
+  --accent-ink: #ffffff;
+  --ok: #1e6b45;
+  --warn: #a8790d;
+  --bad: #b5452c;
+  --off: #77818a;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-display: var(--f-body);
+  --f-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0d10;
+    --panel: #13161a;
+    --ink: #e8eaed;
+    --muted: #9aa3ad;
+    --line: #252a31;
+    --edge: #1d2127;
+    --soft: #1b1f24;
+    --accent: #6fb3db;
+    --accent-ink: #0b1318;
+    --ok: #5bc48c;
+    --warn: #e0b24a;
+    --bad: #e47a5f;
+    --off: #93a3ad;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0d10;
+  --panel: #13161a;
+  --ink: #e8eaed;
+  --muted: #9aa3ad;
+  --line: #252a31;
+  --edge: #1d2127;
+  --soft: #1b1f24;
+  --accent: #6fb3db;
+  --accent-ink: #0b1318;
+  --ok: #5bc48c;
+  --warn: #e0b24a;
+  --bad: #e47a5f;
+  --off: #93a3ad;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 48px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+h1, h2, h3 {
+  font-family: var(--f-display);
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 750;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Yhtenäinen Pulse-sovellusvaihtaja julkisilla sivuilla */
+.pulse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+}
+
+.pulse-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pulse-brand:hover {
+  color: var(--accent);
+}
+
+.pulse-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.pulse-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.pulse-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pulse-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.pulse-link:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.pulse-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+/* Yläpalkki ja päivitystieto */
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.stat-chip {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: default;
+}
+
+.icon-btn {
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-variant-emoji: text;
+}
+
+.icon-btn:hover {
+  border-color: var(--line);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--off);
+  flex: none;
+}
+
+.dot.live {
+  background: var(--ok);
+}
+
+.dot.warn {
+  background: var(--warn);
+}
+
+/* Välilehdet */
+.tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  padding: 12px 14px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.tab .n {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 0 7px;
+  line-height: 18px;
+}
+
+.tab .n:empty {
+  display: none;
+}
+
+.tab[aria-selected="true"] .n {
+  color: var(--ink);
+}
+
+.tabpanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  min-width: 0;
+  scroll-margin-top: calc(var(--tabs-h, 48px) + 12px);
+}
+
+footer {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Tiukan CSP:n apuluokat (korvaavat yksittäiset inline style -attribuutit) */
+.u-m0 { margin: 0; }
+.u-m0-0-8 { margin: 0 0 8px; }
+.u-m0-0-12 { margin: 0 0 12px; }
+.u-mt0 { margin-top: 0; }
+.u-mt2 { margin-top: 2px; }
+.u-mt6 { margin-top: 6px; }
+.u-mt10 { margin-top: 10px; }
+.u-mt12 { margin-top: 12px; }
+.u-mb6 { margin-bottom: 6px; }
+.u-mb8 { margin-bottom: 8px; }
+.u-mb10 { margin-bottom: 10px; }
+.u-mb12 { margin-bottom: 12px; }
+.u-gap6 { gap: 6px; }
+.u-gap8 { gap: 8px; }
+.u-fs12 { font-size: 12px; }
+.u-fs13 { font-size: 13px; }
+.u-fs14 { font-size: 14px; }
+.u-w160 { width: 160px; }
+.u-w180 { width: 180px; }
+.u-w220 { width: 220px; }
+.u-h3sub { font-size: 14px; margin-bottom: 8px; }
+.u-sel-muted { font-size: 12px; color: var(--muted); }
+.u-src-links { padding-left: 18px; margin: 8px 0 14px; }
+.ramp i.h1 { background: var(--heat1); }
+.ramp i.h2 { background: var(--heat2); }
+.ramp i.h3 { background: var(--heat3); }
+.ramp i.h4 { background: var(--heat4); }
+
+@media (max-width: 560px) {
+  body {
+    padding-block: 12px 40px;
+  }
+  .wrap,
+  .tabpanel {
+    gap: 16px;
+  }
+  .panel {
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabpanel:not([hidden]) {
+    animation: fade 0.2s ease-out;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-link,
+  .tab {
+    transition: none;
+  }
+}
