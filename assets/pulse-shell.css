@@ -7,12 +7,13 @@
   --line: #d3dade;
   --edge: #dfe4e7;
   --soft: #e6eaed;
+  --control-border: #7f8d97;
   --accent: #1d5a7e;
   --accent-ink: #ffffff;
   --ok: #1e6b45;
-  --warn: #a8790d;
-  --bad: #b5452c;
-  --off: #77818a;
+  --warn: #7d5900;
+  --bad: #9c341d;
+  --off: #556068;
   --f-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --f-display: var(--f-body);
   --f-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
@@ -29,6 +30,7 @@
     --line: #252a31;
     --edge: #1d2127;
     --soft: #1b1f24;
+    --control-border: #5b6670;
     --accent: #6fb3db;
     --accent-ink: #0b1318;
     --ok: #5bc48c;
@@ -47,6 +49,7 @@
   --line: #252a31;
   --edge: #1d2127;
   --soft: #1b1f24;
+  --control-border: #5b6670;
   --accent: #6fb3db;
   --accent-ink: #0b1318;
   --ok: #5bc48c;
@@ -68,6 +71,26 @@ html {
   display: none !important;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  left: 16px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -86,6 +109,10 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
+}
+
+main {
+  min-width: 0;
 }
 
 h1, h2, h3 {
@@ -245,7 +272,7 @@ header.top {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  border: 1px solid var(--edge);
+  border: 1px solid var(--control-border);
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
@@ -388,6 +415,34 @@ footer {
 .ramp i.h3 { background: var(--heat3); }
 .ramp i.h4 { background: var(--heat4); }
 
+@media (max-width: 640px) {
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .pulse-brand {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+  .pulse-link {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .tabs {
+    scrollbar-width: thin;
+    scrollbar-color: var(--control-border) transparent;
+  }
+  .tabs::-webkit-scrollbar {
+    display: block;
+    height: 3px;
+  }
+  .tabs::-webkit-scrollbar-thumb {
+    background: var(--control-border);
+    border-radius: 999px;
+  }
+}
+
 @media (max-width: 560px) {
   body {
     padding-block: 12px 40px;
@@ -403,12 +458,12 @@ footer {
 
 @media (prefers-reduced-motion: no-preference) {
   .tabpanel:not([hidden]) {
-    animation: fade 0.2s ease-out;
+    animation: fade 0.12s ease-out;
   }
   @keyframes fade {
     from {
-      opacity: 0;
-      transform: translateY(4px);
+      opacity: 0.65;
+      transform: translateY(3px);
     }
     to {
       opacity: 1;
