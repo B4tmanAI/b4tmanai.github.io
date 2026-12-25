@@ -33,6 +33,28 @@
     if (el) el.textContent = value;
   }
 
+  const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}/.test(String(v || "")) ? String(v).slice(0, 10) : "");
+  const fiDayToIso = (v) => {
+    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(v || "").trim());
+    return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+  };
+
+  // Tuorein rivi kortille: uusin päivä, tasatilanteessa listan viimeisin merkintä jos lastWins
+  function setLatest(appId, label, rows, dayOf, titleOf, lastWins) {
+    let best = null;
+    for (const row of rows) {
+      const day = dayOf(row);
+      if (day && titleOf(row) && (!best || day > best.day || (lastWins && day === best.day))) best = { day, title: titleOf(row) };
+    }
+    if (!best) {
+      setText(`latest-${appId}`, "Tietoja ei saatu ladattua");
+      return;
+    }
+    const [, m, d] = best.day.split("-").map(Number);
+    setText(`latest-date-${appId}`, `${label} ${d}.${m}.`);
+    setText(`latest-${appId}`, best.title);
+  }
+
   function setCardUpdated(appId, stamp) {
     const dot = $(`dot-${appId}`);
     if (stamp) {
@@ -103,6 +125,7 @@
       fetchJson("/safetypulse-data/data/status.json"),
       fetchJson("/secpulse-data/data.json"),
       fetchJson("/secpulse-data/runs.json"),
+      fetchJson("/safetypulse-data/data/incidents.json"),
     ]);
 
     const val = (i) => (results[i].status === "fulfilled" ? results[i].value : null);
@@ -118,8 +141,10 @@
         return st !== "kumottu" && st !== "päättynyt";
       }).length;
       const logRows = Array.isArray(lpReg.changelog) ? lpReg.changelog : [];
-      setText("meta-legalpulse", `${active} säädöstä · ${logRows.length} muutosta`);
+      setText("fig1-legalpulse", String(active));
+      setText("fig2-legalpulse", String(logRows.length));
     }
+    setLatest("legalpulse", "Uusin muutos", (lpReg && lpReg.changelog) || [], (r) => fiDayToIso(r.havaittu), (r) => r.saados, true);
     const lpTime = newestOf([
       lpReg && lpReg.generatedAt,
       lpRuns && lpRuns.generatedAt,
@@ -131,14 +156,10 @@
     // SafetyPulse: sama laskenta kuin safetypulse-sivun ylälaidassa
     // max(updatedAt, incidentsUpdatedAt, checkedAt)
     const spStatus = val(2);
-    const spParts = [];
-    if (spStatus && Array.isArray(spStatus.years) && spStatus.years.length >= 2) {
-      spParts.push(`ERA CSI ${spStatus.years[0]}–${spStatus.years[spStatus.years.length - 1]}`);
-    }
-    if (spStatus && typeof spStatus.incidentCount === "number") {
-      spParts.push(`${spStatus.incidentCount} onnettomuutta`);
-    }
-    if (spParts.length) setText("meta-safetypulse", spParts.join(" · "));
+    if (spStatus && typeof spStatus.incidentCount === "number") setText("fig1-safetypulse", String(spStatus.incidentCount));
+    if (spStatus && typeof spStatus.indicatorCount === "number") setText("fig2-safetypulse", String(spStatus.indicatorCount));
+    const spInc = val(5);
+    setLatest("safetypulse", "Uusin onnettomuus", (spInc && spInc.items) || [], (r) => isoDay(r.date), (r) => r.title, false);
     const spTime = newestOf([
       spStatus && spStatus.updatedAt,
       spStatus && spStatus.incidentsUpdatedAt,
@@ -154,8 +175,10 @@
     if (secData) {
       const evs = Array.isArray(secData.events) ? secData.events : [];
       const wks = Array.isArray(secData.weeks) ? secData.weeks : [];
-      setText("meta-secpulse", `${evs.length} tapahtumaa · ${wks.length} viikkokatsausta`);
+      setText("fig1-secpulse", String(evs.length));
+      setText("fig2-secpulse", String(wks.length));
     }
+    setLatest("secpulse", "Uusin tapahtuma", (secData && secData.events) || [], (r) => isoDay(r.date), (r) => r.title, true);
     const secPrimary = fmtDateTime(secData && secData.meta && secData.meta.status && secData.meta.status.lastUpdated);
     const secTime = secPrimary || fmtDateTime(secRuns && secRuns.runs && secRuns.runs[0] && secRuns.runs[0].run);
     setCardUpdated("secpulse", secTime);

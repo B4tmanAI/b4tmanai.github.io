@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Pulse</title>
-<meta name="theme-color" content="#1d5a7e" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1c3a50" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14293a" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Pulse-seurantapalvelut: LegalPulse, SafetyPulse ja SecPulse.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pulse">
@@ -22,7 +22,7 @@
 <div class="wrap portal-wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Seurantapalvelut</div>
+      <div class="eyebrow">Rautateiden sääntely ja turvallisuus sekä Euroopan tilannekuva</div>
       <h1>Pulse</h1>
     </div>
     <div class="status">
@@ -32,48 +32,61 @@
   </header>
 
   <main id="main-content" class="portal-list" aria-label="Pulse-palvelut">
-    <a class="panel app-card" href="/legalpulse-data/">
-      <div class="card-main">
-        <div class="card-top">
-          <div class="eyebrow">Rautatiet · sääntely</div>
-          <span class="card-upd" id="upd-wrap-legalpulse"><span class="dot" id="dot-legalpulse"></span><span id="upd-legalpulse">Ladataan…</span></span>
-        </div>
+    <a class="app-card app-legal" href="/legalpulse-data/">
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v20M10 26h12M7 10h18M4 18l3.5-8 3.5 8a3.5 3.5 0 0 1-7 0ZM21 18l3.5-8 3.5 8a3.5 3.5 0 0 1-7 0Z"/></svg>
         <h2>LegalPulse</h2>
-        <p class="card-desc">Rautatieliikenteen sääntelyrekisteri ja muutokset.</p>
+        <p class="card-desc">Rautatieliikenteen säädökset ja niiden muutokset</p>
       </div>
-      <div class="card-foot">
-        <div class="card-meta mono" id="meta-legalpulse">Finlex · EUR-Lex · Hankeikkuna · Traficom</div>
-        <span class="card-cta" aria-hidden="true"><span>Avaa</span><span class="card-arrow">→</span></span>
+      <div class="card-body">
+        <div class="card-figs">
+          <div class="card-fig"><b id="fig1-legalpulse">–</b><span>säädöstä seurannassa</span></div>
+          <div class="card-fig"><b id="fig2-legalpulse">–</b><span>muutosta kirjattu</span></div>
+        </div>
+        <div class="card-latest">
+          <span class="card-latest-label" id="latest-date-legalpulse">Uusin muutos</span>
+          <span class="card-latest-title" id="latest-legalpulse">Ladataan…</span>
+        </div>
+        <span class="card-upd"><span class="dot" id="dot-legalpulse"></span><span id="upd-legalpulse">Ladataan…</span></span>
+        <span class="card-cta" aria-hidden="true">Avaa LegalPulse</span>
       </div>
     </a>
-
-    <a class="panel app-card" href="/safetypulse-data/">
-      <div class="card-main">
-        <div class="card-top">
-          <div class="eyebrow">Rautatiet · turvallisuus</div>
-          <span class="card-upd" id="upd-wrap-safetypulse"><span class="dot" id="dot-safetypulse"></span><span id="upd-safetypulse">Ladataan…</span></span>
-        </div>
+    <a class="app-card app-safety" href="/safetypulse-data/">
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="4" width="12" height="18" rx="6"/><circle cx="16" cy="10" r="2"/><circle cx="16" cy="16" r="2"/><path d="M16 22v6M11 28h10"/></svg>
         <h2>SafetyPulse</h2>
-        <p class="card-desc">ERA CSI -rautatieturvallisuustilastot ja onnettomuudet.</p>
+        <p class="card-desc">Rautatieturvallisuuden tilastot ja onnettomuudet Euroopassa</p>
       </div>
-      <div class="card-foot">
-        <div class="card-meta mono" id="meta-safetypulse">ERA CSI · NIB-tutkintaraportit</div>
-        <span class="card-cta" aria-hidden="true"><span>Avaa</span><span class="card-arrow">→</span></span>
+      <div class="card-body">
+        <div class="card-figs">
+          <div class="card-fig"><b id="fig1-safetypulse">–</b><span>onnettomuutta</span></div>
+          <div class="card-fig"><b id="fig2-safetypulse">–</b><span>tunnuslukua</span></div>
+        </div>
+        <div class="card-latest">
+          <span class="card-latest-label" id="latest-date-safetypulse">Uusin onnettomuus</span>
+          <span class="card-latest-title" id="latest-safetypulse">Ladataan…</span>
+        </div>
+        <span class="card-upd"><span class="dot" id="dot-safetypulse"></span><span id="upd-safetypulse">Ladataan…</span></span>
+        <span class="card-cta" aria-hidden="true">Avaa SafetyPulse</span>
       </div>
     </a>
-
-    <a class="panel app-card" href="/secpulse-data/">
-      <div class="card-main">
-        <div class="card-top">
-          <div class="eyebrow">Eurooppa · OSINT</div>
-          <span class="card-upd" id="upd-wrap-secpulse"><span class="dot" id="dot-secpulse"></span><span id="upd-secpulse">Ladataan…</span></span>
-        </div>
+    <a class="app-card app-sec" href="/secpulse-data/">
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h6l3-9 5 17 4-12 2 4h6"/></svg>
         <h2>SecPulse</h2>
-        <p class="card-desc">Euroopan turvallisuustilannekuva ja viikkoraportit.</p>
+        <p class="card-desc">Euroopan turvallisuustilanne: sabotaasi, vakoilu, kyber ja painostus</p>
       </div>
-      <div class="card-foot">
-        <div class="card-meta mono" id="meta-secpulse">Vakoilu · sabotaasi · painostus · kyber</div>
-        <span class="card-cta" aria-hidden="true"><span>Avaa</span><span class="card-arrow">→</span></span>
+      <div class="card-body">
+        <div class="card-figs">
+          <div class="card-fig"><b id="fig1-secpulse">–</b><span>tapahtumaa kirjattu</span></div>
+          <div class="card-fig"><b id="fig2-secpulse">–</b><span>viikkokatsausta</span></div>
+        </div>
+        <div class="card-latest">
+          <span class="card-latest-label" id="latest-date-secpulse">Uusin tapahtuma</span>
+          <span class="card-latest-title" id="latest-secpulse">Ladataan…</span>
+        </div>
+        <span class="card-upd"><span class="dot" id="dot-secpulse"></span><span id="upd-secpulse">Ladataan…</span></span>
+        <span class="card-cta" aria-hidden="true">Avaa SecPulse</span>
       </div>
     </a>
   </main>
