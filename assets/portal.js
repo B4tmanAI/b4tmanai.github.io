@@ -2,7 +2,6 @@
   "use strict";
 
   const REFRESH_MS = 10 * 60 * 1000;
-  const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
   const $ = (id) => document.getElementById(id);
 
   function fmtShort(d) {
@@ -68,49 +67,6 @@
     }
   }
 
-  function currentTheme() {
-    const t = document.documentElement.dataset.theme;
-    return t === "light" || t === "dark" ? t : mqDark.matches ? "dark" : "light";
-  }
-
-  function paintThemeBtn() {
-    const btn = $("themeBtn");
-    if (!btn) return;
-    const dark = currentTheme() === "dark";
-    btn.textContent = dark ? "\u2600\uFE0E" : "\u263E";
-    btn.setAttribute("aria-label", dark ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan");
-    btn.title = dark ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan";
-  }
-
-  function initTheme() {
-    paintThemeBtn();
-    const btn = $("themeBtn");
-    if (btn) {
-      btn.addEventListener("click", () => {
-        const next = currentTheme() === "dark" ? "light" : "dark";
-        const osTheme = mqDark.matches ? "dark" : "light";
-        try {
-          if (next === osTheme) {
-            delete document.documentElement.dataset.theme;
-            localStorage.removeItem("tk-theme");
-          } else {
-            document.documentElement.dataset.theme = next;
-            localStorage.setItem("tk-theme", next);
-          }
-        } catch (e) {}
-        paintThemeBtn();
-      });
-    }
-    mqDark.addEventListener("change", () => {
-      try {
-        if (!localStorage.getItem("tk-theme")) {
-          delete document.documentElement.dataset.theme;
-        }
-      } catch (e) {}
-      paintThemeBtn();
-    });
-  }
-
   async function fetchJson(url) {
     const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -130,8 +86,7 @@
 
     const val = (i) => (results[i].status === "fulfilled" ? results[i].value : null);
 
-    // LegalPulse: sama laskenta kuin legalpulse-sivun ylälaidassa
-    // max(register.generatedAt, runs.generatedAt, runs[0].run)
+    // LegalPulse: max(register.generatedAt, runs.generatedAt, runs[0].run)
     const lpReg = val(0);
     const lpRuns = val(1);
     if (lpReg) {
@@ -153,8 +108,7 @@
     setCardUpdated("legalpulse", lpTime);
     if (lpTime) latestTimestamps.push(lpTime);
 
-    // SafetyPulse: sama laskenta kuin safetypulse-sivun ylälaidassa
-    // max(updatedAt, incidentsUpdatedAt, checkedAt)
+    // SafetyPulse: max(updatedAt, incidentsUpdatedAt, checkedAt)
     const spStatus = val(2);
     if (spStatus && typeof spStatus.incidentCount === "number") setText("fig1-safetypulse", String(spStatus.incidentCount));
     if (spStatus && typeof spStatus.indicatorCount === "number") setText("fig2-safetypulse", String(spStatus.indicatorCount));
@@ -168,8 +122,7 @@
     setCardUpdated("safetypulse", spTime);
     if (spTime) latestTimestamps.push(spTime);
 
-    // SecPulse: sama laskenta kuin secpulse-sivun ylälaidassa
-    // data.meta.status.lastUpdated (varalla runs[0].run)
+    // SecPulse: data.meta.status.lastUpdated (varalla runs[0].run)
     const secData = val(3);
     const secRuns = val(4);
     if (secData) {
@@ -201,7 +154,7 @@
     }
   }
 
-  initTheme();
+  window.PulseUI.initTheme();
   loadLiveSummaries();
   setInterval(loadLiveSummaries, REFRESH_MS);
 })();
