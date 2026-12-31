@@ -47,27 +47,27 @@ html { scrollbar-gutter: auto; }
 .app-card:nth-child(2) { animation-delay: 70ms; }
 .app-card:nth-child(3) { animation-delay: 140ms; }
 
-/* Hienovarainen 3 px palveluväri kortin yläreunassa */
+/* Hienovarainen 2 px palveluväri kortin yläreunassa */
 .app-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   background: var(--brand);
   opacity: 0.9;
 }
 
 .app-card:hover {
   opacity: 1;
-  background: color-mix(in srgb, var(--brand) 7%, var(--panel));
-  border-color: color-mix(in srgb, var(--brand) 38%, var(--edge));
+  background: var(--panel);
+  border-color: var(--ink);
 }
 .app-card:active {
-  background: color-mix(in srgb, var(--brand) 11%, var(--panel));
+  background: var(--soft);
 }
-.app-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.app-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .card-head {
   display: grid;
@@ -79,19 +79,31 @@ html { scrollbar-gutter: auto; }
   border-bottom: 1px solid var(--edge);
 }
 .card-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 24px;
   font-weight: 350;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--ink);
 }
+.card-head h2::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
 .card-icon {
   width: 40px;
   height: 40px;
   padding: 9px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--brand) 10%, var(--panel));
-  color: var(--brand);
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--edge);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -168,9 +180,9 @@ html { scrollbar-gutter: auto; }
   justify-content: space-between;
   padding: 11px 16px;
   border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--brand) 8%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--edge));
-  color: var(--brand);
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  color: var(--ink);
   font-size: 13.5px;
   font-weight: 500;
   transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
@@ -179,9 +191,9 @@ html { scrollbar-gutter: auto; }
   display: inline-block;
 }
 .app-card:hover .card-cta {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--accent-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 @keyframes portalCardIn {
