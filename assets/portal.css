@@ -41,7 +41,7 @@ html { scrollbar-gutter: auto; }
   box-shadow: var(--shadow-sm);
   opacity: 0;
   animation: portalCardIn 0.48s var(--ease) both;
-  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .app-card:nth-child(1) { animation-delay: 0ms; }
 .app-card:nth-child(2) { animation-delay: 70ms; }
@@ -57,16 +57,16 @@ html { scrollbar-gutter: auto; }
   height: 3px;
   background: var(--brand);
   opacity: 0.9;
-  transition: height 0.22s var(--ease), opacity 0.22s var(--ease);
 }
 
 .app-card:hover {
   opacity: 1;
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--brand) 42%, var(--edge));
-  box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--brand) 18%, rgba(15, 23, 42, 0.14)), var(--shadow-xs);
+  background: color-mix(in srgb, var(--brand) 7%, var(--panel));
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--edge));
 }
-.app-card:active { transform: translateY(-1px); }
+.app-card:active {
+  background: color-mix(in srgb, var(--brand) 11%, var(--panel));
+}
 .app-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
 .card-head {
@@ -97,11 +97,6 @@ html { scrollbar-gutter: auto; }
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.24s var(--ease), background 0.24s var(--ease);
-}
-.app-card:hover .card-icon {
-  transform: scale(1.05);
-  background: color-mix(in srgb, var(--brand) 15%, var(--panel));
 }
 .card-desc {
   grid-column: 1 / -1;
@@ -182,15 +177,11 @@ html { scrollbar-gutter: auto; }
 }
 .card-cta-arrow {
   display: inline-block;
-  transition: transform 0.22s var(--ease);
 }
 .app-card:hover .card-cta {
   background: var(--brand);
   border-color: var(--brand);
   color: var(--accent-ink);
-}
-.app-card:hover .card-cta-arrow {
-  transform: translateX(4px);
 }
 
 @keyframes portalCardIn {
@@ -209,7 +200,4 @@ html { scrollbar-gutter: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-card { opacity: 1; animation: none; }
-  .app-card:hover,
-  .app-card:hover .card-icon,
-  .app-card:hover .card-cta-arrow { transform: none; }
 }
