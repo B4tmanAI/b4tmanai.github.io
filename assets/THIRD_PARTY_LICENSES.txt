@@ -1,7 +1,7 @@
 THIRD-PARTY LICENSES
 ====================
 
-Tämä tiedosto sisältää Pulse-sivustoilla uudelleenjaeltujen kolmannen osapuolen
+Tämä tiedosto sisältää PulseSuite-sivustoilla uudelleenjaeltujen kolmannen osapuolen
 kirjastojen, fonttien ja kartta-aineistojen lisenssitiedot.
 
 ------------------------------------------------------------------------

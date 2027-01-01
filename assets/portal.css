@@ -1,6 +1,6 @@
-/* Pulse-etusivun palvelukortit — pohjoismainen minimalistinen ilme (täydentää assets/pulse-shell.css -tiedostoa). */
+/* PulseSuite-etusivun palvelukortit — pohjoismainen minimalistinen ilme (täydentää assets/pulse-shell.css -tiedostoa). */
+@layer app {
 html { scrollbar-gutter: auto; }
-.portal-wrap { max-width: 1180px; }
 .portal-wrap header.top {
   padding-block: 42px 32px;
   border-bottom: 1px solid var(--edge);
@@ -173,4 +173,5 @@ html { scrollbar-gutter: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-card { opacity: 1; animation: none; }
+}
 }
