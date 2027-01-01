@@ -43,6 +43,7 @@
       fetchJson("/legalpulse-data/runs.json"),
       fetchJson("/safetypulse-data/data/status.json"),
       fetchJson("/secpulse-data/runs.json"),
+      fetchJson("/trainpulse-data/data/status.json"),
     ]);
 
     const val = (i) => (results[i].status === "fulfilled" ? results[i].value : null);
@@ -50,6 +51,7 @@
     const lpRuns = val(0);
     const spStatus = val(1);
     const secRuns = val(2);
+    const tpStatus = val(3);
 
     const newest = newestOf([
       lpRuns && lpRuns.generatedAt,
@@ -59,6 +61,8 @@
       spStatus && spStatus.checkedAt,
       secRuns && secRuns.generatedAt,
       secRuns && secRuns.runs && secRuns.runs[0] && secRuns.runs[0].run,
+      tpStatus && tpStatus.updatedAt,
+      tpStatus && tpStatus.checkedAt,
     ]);
 
     const dot = $("dot");

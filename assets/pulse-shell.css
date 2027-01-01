@@ -40,6 +40,7 @@
   --brand-legal: #2563eb;
   --brand-safety: #0f766e;
   --brand-sec: #6342b8;
+  --brand-train: #15803d;
   --brand: var(--brand-portal);
 
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -86,6 +87,7 @@
     --brand-legal: #60a5fa;
     --brand-safety: #2dd4bf;
     --brand-sec: #a78bfa;
+    --brand-train: #4ade80;
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
     --shadow-md: 0 10px 30px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -112,6 +114,7 @@
   --brand-legal: #60a5fa;
   --brand-safety: #2dd4bf;
   --brand-sec: #a78bfa;
+  --brand-train: #4ade80;
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
   --shadow-md: 0 10px 30px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);

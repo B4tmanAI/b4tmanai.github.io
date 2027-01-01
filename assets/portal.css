@@ -19,10 +19,11 @@ html { scrollbar-gutter: auto; }
 .app-legal { --brand: var(--brand-legal); }
 .app-safety { --brand: var(--brand-safety); }
 .app-sec { --brand: var(--brand-sec); }
+.app-train { --brand: var(--brand-train); }
 
 .portal-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-top: 32px;
 }
@@ -52,6 +53,7 @@ html { scrollbar-gutter: auto; }
   .app-card:nth-child(1) { animation-delay: 0ms; }
   .app-card:nth-child(2) { animation-delay: 70ms; }
   .app-card:nth-child(3) { animation-delay: 140ms; }
+  .app-card:nth-child(4) { animation-delay: 210ms; }
 }
 
 /* Hienovarainen 2 px palveluväri kortin yläreunassa */
