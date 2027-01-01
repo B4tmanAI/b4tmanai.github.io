@@ -43,9 +43,16 @@ html { scrollbar-gutter: auto; }
   animation: portalCardIn 0.48s var(--ease) both;
   transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
 }
-.app-card:nth-child(1) { animation-delay: 0ms; }
-.app-card:nth-child(2) { animation-delay: 70ms; }
-.app-card:nth-child(3) { animation-delay: 140ms; }
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .app-card {
+    animation-delay: calc((sibling-index() - 1) * 70ms);
+  }
+}
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .app-card:nth-child(1) { animation-delay: 0ms; }
+  .app-card:nth-child(2) { animation-delay: 70ms; }
+  .app-card:nth-child(3) { animation-delay: 140ms; }
+}
 
 /* Hienovarainen 2 px palveluväri kortin yläreunassa */
 .app-card::before {

@@ -29,6 +29,11 @@
     const storageKey = cfg.storageKey || "tk-theme";
     const mqDark = global.matchMedia("(prefers-color-scheme: dark)");
 
+    function syncColorScheme(val) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = val === "light" || val === "dark" ? val : "light dark";
+    }
+
     function currentTheme() {
       const t = document.documentElement.dataset.theme;
       return t === "light" || t === "dark" ? t : mqDark.matches ? "dark" : "light";
@@ -53,19 +58,43 @@
           if (next === osTheme) {
             delete document.documentElement.dataset.theme;
             localStorage.removeItem(storageKey);
+            syncColorScheme("light dark");
           } else {
             document.documentElement.dataset.theme = next;
             localStorage.setItem(storageKey, next);
+            syncColorScheme(next);
           }
-        } catch (e) {}
+        } catch (e) {
+          if (next === osTheme) {
+            delete document.documentElement.dataset.theme;
+            syncColorScheme("light dark");
+          } else {
+            document.documentElement.dataset.theme = next;
+            syncColorScheme(next);
+          }
+        }
         paint();
       });
     }
+
+    global.addEventListener("storage", (e) => {
+      if (e.key !== storageKey) return;
+      const v = e.newValue;
+      if (v === "light" || v === "dark") {
+        document.documentElement.dataset.theme = v;
+        syncColorScheme(v);
+      } else {
+        delete document.documentElement.dataset.theme;
+        syncColorScheme("light dark");
+      }
+      paint();
+    });
 
     mqDark.addEventListener("change", () => {
       try {
         if (!localStorage.getItem(storageKey)) {
           delete document.documentElement.dataset.theme;
+          syncColorScheme("light dark");
         }
       } catch (e) {}
       paint();
@@ -98,6 +127,9 @@
         if (btn) {
           btn.setAttribute("aria-selected", String(on));
           btn.tabIndex = on ? 0 : -1;
+          if (on && typeof btn.scrollIntoView === "function") {
+            btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+          }
         }
       }
       if (storageKey) {
