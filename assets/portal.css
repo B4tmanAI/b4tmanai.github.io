@@ -77,13 +77,13 @@ html { scrollbar-gutter: auto; }
 .app-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .card-head {
+  flex: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px 14px;
   align-items: center;
   align-content: start;
-  padding: 26px 24px 18px;
-  border-bottom: 1px solid var(--edge);
+  padding: 28px 24px 22px;
 }
 .card-head h2 {
   display: inline-flex;
@@ -128,57 +128,9 @@ html { scrollbar-gutter: auto; }
 }
 
 .card-body {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 22px 24px 24px;
-}
-.card-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card-fig { display: grid; gap: 5px; align-content: start; }
-.card-fig b {
-  font-family: var(--f-num);
-  font-size: 38px;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1;
-  color: var(--ink);
-}
-.card-fig span { font-size: 12.5px; line-height: 1.35; min-height: 2.7em; color: var(--muted); }
-
-.card-latest {
-  display: grid;
-  gap: 4px;
-  padding-top: 18px;
-  border-top: 1px solid var(--edge);
-}
-.card-latest-label {
-  font-size: 12px;
-  font-weight: 450;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.card-latest-title {
-  font-size: 14.5px;
-  font-weight: 450;
-  line-height: 1.45;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-.card-upd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  font-size: 12.5px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  padding: 0 24px 24px;
 }
 
 .card-cta {
@@ -210,12 +162,12 @@ html { scrollbar-gutter: auto; }
 
 @media (max-width: 900px) {
   .portal-list { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 24px; }
-  .card-desc, .card-fig span { min-height: 0; }
+  .card-desc { min-height: 0; }
 }
 @media (max-width: 560px) {
   .portal-wrap header.top { padding-block: 24px 22px; }
-  .card-head { padding: 20px 18px 16px; }
-  .card-body { padding: 18px; }
+  .card-head { padding: 22px 18px 18px; }
+  .card-body { padding: 0 18px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-card { opacity: 1; animation: none; }
